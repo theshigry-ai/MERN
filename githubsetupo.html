@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Color & Quote Generator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #2c3e50;
+            transition: background-color 0.5s ease;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            min-height: 80px;
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1 id="title">Welcome!</h1>
+        <p id="fact-display">Click the button below to generate something completely random.</p>
+        <button onclick="generateRandom()">Generate Magic</button>
+    </div>
+
+    <script>
+        const facts = [
+            "Honey never spoils. You could theoretically eat 3,000-year-old Egyptian tomb honey.",
+            "Dead flamingoes can balance perfectly on one leg due to a passive locking joint mechanism.",
+            "Bananas are berries, but strawberries aren't.",
+            "The total weight of all the ants on Earth is roughly equal to the total weight of all humans.",
+            "Wombat poop is cube-shaped, which stops it from rolling away.",
+            "A day on Venus is longer than a year on Venus."
+        ];
+
+        const titles = [
+            "Did you know?",
+            "Mind Blown!",
+            "Random Truth",
+            "Fun Fact!",
+            "Intriguing, right?",
+            "Unbelievable!"
+        ];
+
+        function getRandomColor() {
+            const letters = '0123456789ABCDEF';
+            let color = '#';
+            for (let i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+            return color;
+        }
+
+        function generateRandom() {
+            // Pick a random fact and title
+            const randomFact = facts[Math.floor(Math.random() * facts.length)];
+            const randomTitle = titles[Math.floor(Math.random() * titles.length)];
+            
+            // Generate a random background color
+            const randomColor = getRandomColor();
+
+            // Update the DOM elements
+            document.getElementById('fact-display').innerText = randomFact;
+            document.getElementById('title').innerText = randomTitle;
+            document.body.style.backgroundColor = randomColor;
+        }
+    </script>
+</body>
+</html>
